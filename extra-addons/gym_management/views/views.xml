@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="view_gym_member_tree">
+            <field name="name">gym.member.tree</field>
+            <field name="model">gym.member</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="birthday"/>
+                    <field name="weight"/>
+                    <field name="height"/>
+                    <field name="bmi"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_gym_member_search" model="ir.ui.view">
+            <field name="name">gym.member.search</field>
+            <field name="model">gym.member</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name" string="Nombre del Socio"/>
+                    <field name="trainer_id"/>
+                    <filter string="Peso Pesado (>90kg)" name="heavy_weight" domain="[('weight', '>', 90)]"/>
+                    <group expand="0" string="Agrupar por...">
+                        <filter string="Entrenador" name="group_by_trainer" context="{'group_by': 'trainer_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_gym_member_calendar">
+            <field name="name">gym.member.calendar</field>
+            <field name="model">gym.member</field>
+            <field name="arch" type="xml">
+                <calendar string="Cumpleaños de Socios" date_start="birthday" color="trainer_id">
+                    <field name="name"/>
+                </calendar>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_gym_member">
+            <field name="name">Socios del Gimnasio</field>
+            <field name="res_model">gym.member</field>
+            <field name="view_mode">tree,form,calendar</field> </record>
+
+        <menuitem id="menu_gym_root" name="Gimnasio" sequence="10"/>
+        <menuitem id="menu_gym_members" name="Socios" parent="menu_gym_root" action="action_gym_member"/>
+
+        <record model="ir.actions.act_window" id="action_gym_trainer">
+            <field name="name">Entrenadores</field>
+            <field name="res_model">gym.trainer</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_gym_trainers" name="Entrenadores" parent="menu_gym_root" action="action_gym_trainer" sequence="20"/>
+
+        <record id="view_partner_form_gym_inherit" model="ir.ui.view">
+            <field name="name">res.partner.form.gym.inherit</field>
+            <field name="model" >res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/> 
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='vat']" position="after">
+                    <field name="is_gym_member"/>
+                    <field name="gym_weight" invisible="not is_gym_member"/>
+                    <field name="gym_height" invisible="not is_gym_member"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

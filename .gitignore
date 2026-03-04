@@ -1,0 +1,7 @@
+# Ignorar datos de Docker y archivos temporales
+odoo_data/
+db_data/
+odoo_db_data/
+*.pyc
+_pycache_/
+.DS_Store
